@@ -1,6 +1,6 @@
 class MinStack {
   Stack <Integer> s =new Stack<>();
-         Stack <Integer> st =new Stack<>();
+ Stack <Integer> st =new Stack<>();
     public MinStack() {
        
         
