@@ -1,0 +1,34 @@
+import java.util.ArrayDeque;
+import java.util.Deque;
+
+class Solution {
+    public int evalRPN(String[] tokens) {
+        Stack<Integer> stack = new Stack<>();
+        
+        for (String token : tokens) {
+            switch (token) {
+                case "+":
+                    stack.push(stack.pop() + stack.pop());
+                    break;
+                case "-":
+                    int bSub = stack.pop();
+                    int aSub = stack.pop();
+                    stack.push(aSub - bSub);
+                    break;
+                case "*":
+                    stack.push(stack.pop() * stack.pop());
+                    break;
+                case "/":
+                    int A = stack.pop();
+                    int B = stack.pop();
+                    stack.push(B / A);
+                    break;
+                default:
+                    stack.push(Integer.parseInt(token));
+                    break;
+            }
+        }
+        
+        return stack.pop();
+    }
+}
