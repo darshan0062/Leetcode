@@ -9,11 +9,17 @@ int sum=0;
             if(h.containsKey(sum-k)){
                count =count +h.get(sum-k);
             }
-                h.put(sum,h.getOrDefault(sum,0)+1);
+              if(h.containsKey(sum)){
+                h.put(sum,h.get(sum)+1);
+              } else{
+                h.put(sum,1);
+            //   } h.put(sum,h.getOrDefault(sum,0)+1);
             
         }
-        return count;
+       
     }
+     return count;
+}
 }
 /*
 1. sum = Current prefix sum (0 to current index).
